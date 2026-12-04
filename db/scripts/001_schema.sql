@@ -41,7 +41,7 @@ create table tasks (
 CREATE TABLE users (
     id SERIAL NOT NULL PRIMARY KEY,
     name varchar(255) NOT NULL UNIQUE,
-    email varchar(255) UNIQUE NOT NULL UNIQUE,
+    email varchar(255) NOT NULL UNIQUE,
     password_hash varchar(100) NOT NULL,
     deleted_at TIMESTAMP,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
