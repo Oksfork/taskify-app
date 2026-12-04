@@ -19,7 +19,6 @@ bootstrap/cache/*.php
 # Local data and backups
 backups/
 *.dump
-*.sql
 
 # Editors and operating systems
 .vscode/
