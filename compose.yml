@@ -12,6 +12,8 @@ services:
       - POSTGRES_PASSWORD=${DB_PASSWORD}
       - POSTGRES_DB=${DB_NAME}
     restart: always
+    networks:
+      - taskify-app-network
 
   api:
     container_name: taskify-app-api
@@ -24,6 +26,8 @@ services:
       - .env
     depends_on:
       - db
+    networks:
+      - taskify-app-network
 
   frontend:
     container_name: taskify-app-frontend
@@ -35,7 +39,13 @@ services:
     env_file:
       - .env
     depends_on:
-      - backend
+      - api
+    networks:
+      - taskify-app-network
 
 volumes:
   postgres-data:
+
+networks:
+  taskify-app-network:
+    driver: bridge
