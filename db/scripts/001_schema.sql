@@ -1,7 +1,7 @@
 CREATE TABLE status (
     id SERIAL PRIMARY KEY,
     description varchar(100) NOT NULL,
-    code UNIQUE varchar(50) NOT NULL,
+    code varchar(50) NOT NULL UNIQUE,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -9,7 +9,7 @@ CREATE TABLE status (
 
 CREATE TABLE audit_actions (
     id SERIAL NOT NULL PRIMARY KEY,
-    name UNIQUE varchar(50) NOT NULL,
+    name varchar(50) NOT NULL UNIQUE,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -20,7 +20,7 @@ CREATE TABLE projects (
     name varchar(255) NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    deleted_at TIMESTAMP NOT NULL
+    deleted_at TIMESTAMP
 );
 
 
@@ -35,7 +35,7 @@ create table tasks (
     project_id INT NOT NULL REFERENCES projects(id),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    deleted_at TIMESTAMP NOT NULL
+    deleted_at TIMESTAMP
 );
 
 CREATE TABLE users (
@@ -43,7 +43,7 @@ CREATE TABLE users (
     name varchar(255) NOT NULL UNIQUE,
     email varchar(255) UNIQUE NOT NULL UNIQUE,
     password_hash varchar(100) NOT NULL,
-    deleted_at TIMESTAMP NOT NULL,
+    deleted_at TIMESTAMP,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -57,6 +57,6 @@ CREATE TABLE task_audit_logs (
     change_by INT NOT NULL REFERENCES users(id),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    deleted_at TIMESTAMP NOT NULL
+    deleted_at TIMESTAMP
 );
 
