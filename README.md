@@ -1,8 +1,3 @@
-# Docker Production Stack
-
-A hands-on DevOps portfolio project focused on building,
-containerizing, and operating a web application.
-
 ## Overview
 
 The application in this stack is **Taskify**, a task board
