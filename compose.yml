@@ -2,7 +2,7 @@ services:
 
   db:
     image: postgres:16-alpine3.23
-    container_name: docker-production-db
+    container_name: taskify-app-db
     ports:
       - 5432:5432
     volumes:
@@ -13,8 +13,8 @@ services:
       - POSTGRES_DB=${DB_NAME}
     restart: always
 
-  backend:
-    container_name: docker-production-be
+  api:
+    container_name: taskify-app-api
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -26,7 +26,7 @@ services:
       - db
 
   frontend:
-    container_name: docker-production-fe
+    container_name: taskify-app-frontend
     build:
       context: ./frontend
       dockerfile: Dockerfile
