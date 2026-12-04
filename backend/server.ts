@@ -1,11 +1,10 @@
-import Fastify from 'fastify';
+import Fastify, { FastifyReply, FastifyRequest } from 'fastify';
 
 const fastify = Fastify({
     logger: true
 })
 
-
-fastify.get('/', (req, rep) => {
+fastify.get('/', (_req: FastifyRequest, rep: FastifyReply) => {
     rep.send({ hello: 'world' })
 })
 
