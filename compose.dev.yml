@@ -1,0 +1,73 @@
+services:
+
+  db:
+    image: postgres:16-alpine3.23
+    container_name: taskify-dev-db
+    ports:
+      - 5432:5432
+    volumes:
+      - postgres-data-dev:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - taskify-dev
+
+  api:
+    container_name: taskify-dev-api
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    ports:
+      - ${API_PORT}:8001
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+      HOST: 0.0.0.0
+      PORT: 8001
+      NODE_OPTIONS: --experimental-strip-types
+    volumes:
+      - ./backend:/app
+      - api-node-modules:/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - taskify-dev
+
+  frontend:
+    container_name: taskify-dev-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - ${FRONTEND_PORT}:3000
+    env_file:
+      - .env
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
+    depends_on:
+      - api
+    networks:
+      - taskify-dev
+
+volumes:
+  postgres-data-dev:
+  api-node-modules:
+  frontend-node-modules:
+
+networks:
+  taskify-dev:
+    driver: bridge
