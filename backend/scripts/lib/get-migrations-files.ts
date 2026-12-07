@@ -1,14 +1,31 @@
-import path from "node:path";
-import fs from "node:fs";
+import fs from 'node:fs';
+import path from 'node:path';
 
-export function getMigrationsFiles() {
-    const currentPath = process.cwd();
-    const migrationsDir = path.join(currentPath, 'db', 'scripts');
-    const files = fs.readdirSync(migrationsDir).filter(file => file.endsWith('.sql'));
+const MIGRATION_FILENAME = /^[0-9]{3}_[a-z0-9_]+\.sql$/;
 
-    return files.sort((a, b) => {
-        const aNumber = parseInt(a.match(/\d+/)?.[0] ?? '0');
-        const bNumber = parseInt(b.match(/\d+/)?.[0] ?? '0');
-        return aNumber - bNumber;
+export function migrationsDirectory(): string {
+    return path.resolve(import.meta.dirname, '../../../db/scripts');
+}
+
+export function migrationName(filePath: string): string {
+    return path.basename(filePath);
+}
+
+export function getMigrationsFiles(): string[] {
+    const directory = migrationsDirectory();
+    const entries = fs.readdirSync(directory);
+    const invalid = entries.filter((entry) => {
+        return path.extname(entry) === '.sql' && !MIGRATION_FILENAME.test(entry);
     });
+
+    if (invalid.length > 0) {
+        throw new Error(
+            `Invalid migration filename: ${invalid.join(', ')}. Expected NNN_NAME.sql`,
+        );
+    }
+
+    return entries
+        .filter((entry) => MIGRATION_FILENAME.test(entry))
+        .sort()
+        .map((entry) => path.join(directory, entry));
 }
