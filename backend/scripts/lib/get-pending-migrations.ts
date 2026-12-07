@@ -1,9 +1,7 @@
-import path from "node:path";
-import { getMigrationsFiles } from "./get-migrations-files.js";
-import { listExecutedMigrations } from "./list-executed-migrations.js";
+import { getMigrationsFiles, migrationName } from './get-migrations-files.js';
+import { listExecutedMigrations } from './list-executed-migrations.js';
 
-export async function getPendingMigrations() {
+export async function getPendingMigrations(): Promise<string[]> {
     const executedMigrations = await listExecutedMigrations();
-    const migrationsFiles = getMigrationsFiles();
-    return migrationsFiles.filter(file => !executedMigrations.has(path.basename(file)));
+    return getMigrationsFiles().filter((file) => !executedMigrations.has(migrationName(file)));
 }
