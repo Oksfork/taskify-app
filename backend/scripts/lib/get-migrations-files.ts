@@ -13,18 +13,8 @@ export function migrationName(filePath: string): string {
 
 export function getMigrationsFiles(): string[] {
     const directory = migrationsDirectory();
-    const entries = fs.readdirSync(directory);
-    const invalid = entries.filter((entry) => {
-        return path.extname(entry) === '.sql' && !MIGRATION_FILENAME.test(entry);
-    });
 
-    if (invalid.length > 0) {
-        throw new Error(
-            `Invalid migration filename: ${invalid.join(', ')}. Expected NNN_NAME.sql`,
-        );
-    }
-
-    return entries
+    return fs.readdirSync(directory)
         .filter((entry) => MIGRATION_FILENAME.test(entry))
         .sort()
         .map((entry) => path.join(directory, entry));
