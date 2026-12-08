@@ -1,5 +1,5 @@
-import { closePool } from '../infra/db/pool.js';
-import { applyMigrations } from './lib/apply-migrations.js';
+import { closePool } from '../infra/db/pool.ts';
+import { applyMigrations } from './lib/apply-migrations.ts';
 
 applyMigrations()
     .then(async ({ appliedNow }) => {

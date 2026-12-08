@@ -1,5 +1,5 @@
 import type { PoolClient } from 'pg';
-import { getPool } from './pool.js';
+import { getPool } from './pool.ts';
 
 export async function withClient<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
     const client = await getPool().connect();
