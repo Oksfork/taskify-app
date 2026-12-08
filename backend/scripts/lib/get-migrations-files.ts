@@ -4,7 +4,7 @@ import path from 'node:path';
 const MIGRATION_FILENAME = /^[0-9]{3}_[a-z0-9_]+\.sql$/;
 
 export function migrationsDirectory(): string {
-    return path.resolve(import.meta.dirname, '../../../db/scripts');
+    return path.resolve(import.meta.dirname, '../../db/scripts');
 }
 
 export function migrationName(filePath: string): string {
