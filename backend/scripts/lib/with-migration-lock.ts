@@ -1,5 +1,5 @@
 import type { PoolClient } from 'pg';
-import { getPool } from '../../infra/db/pool.js';
+import { getPool } from '../../infra/db/pool.ts';
 
 const LOCK_NAME = 'taskify-migrations';
 

@@ -1,5 +1,5 @@
-import { getMigrationsFiles, migrationName } from './get-migrations-files.js';
-import { listExecutedMigrations } from './list-executed-migrations.js';
+import { getMigrationsFiles, migrationName } from './get-migrations-files.ts';
+import { listExecutedMigrations } from './list-executed-migrations.ts';
 
 export async function getPendingMigrations(): Promise<string[]> {
     const executedMigrations = await listExecutedMigrations();

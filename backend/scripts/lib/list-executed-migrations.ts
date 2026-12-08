@@ -1,4 +1,4 @@
-import { withClient } from '../../infra/db/transaction.js';
+import { withClient } from '../../infra/db/transaction.ts';
 
 export async function listExecutedMigrations(): Promise<Set<string>> {
     return withClient(async (client) => {

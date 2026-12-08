@@ -1,9 +1,9 @@
 import fs from 'node:fs/promises';
-import { withTransaction } from '../../infra/db/transaction.js';
-import { getPendingMigrations } from './get-pending-migrations.js';
-import { migrationName } from './get-migrations-files.js';
-import { createSchemaMigrationTable } from './table-migration-lib.js';
-import { withMigrationLock } from './with-migration-lock.js';
+import { withTransaction } from '../../infra/db/transaction.ts';
+import { getPendingMigrations } from './get-pending-migrations.ts';
+import { migrationName } from './get-migrations-files.ts';
+import { createSchemaMigrationTable } from './table-migration-lib.ts';
+import { withMigrationLock } from './with-migration-lock.ts';
 
 export async function applyMigrations(): Promise<{ appliedNow: string[] }> {
     return withMigrationLock(async () => {
