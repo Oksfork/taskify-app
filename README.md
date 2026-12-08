@@ -1,10 +1,5 @@
 ## Overview
 
-The application in this stack is **Taskify**, a task board
-used to demonstrate containerization, service orchestration,
-networking, persistent storage, security, and deployment
-automation.
-
 Taskify lets people assign tasks to projects and to users.
 The interface is a management board in the style of Trello:
 work is grouped by project, and each task can be followed
