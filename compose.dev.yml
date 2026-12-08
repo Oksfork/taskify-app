@@ -20,6 +20,7 @@ services:
       - taskify-dev
 
   api:
+    image: taskify-dev-api
     container_name: taskify-dev-api
     build:
       context: ./backend
@@ -43,10 +44,12 @@ services:
       - taskify-dev
 
   frontend:
+    image: taskify-dev-frontend
     container_name: taskify-dev-frontend
     build:
       context: ./frontend
       dockerfile: Dockerfile.dev
+    command: ["sh", "-c", "pnpm install --frozen-lockfile && pnpm exec next dev --hostname 0.0.0.0 --port 3000"]
     ports:
       - ${FRONTEND_PORT}:3000
     env_file:
