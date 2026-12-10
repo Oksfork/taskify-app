@@ -1,4 +1,4 @@
-import { FastifyInstance } from "fastify";
+import type { FastifyInstance } from "fastify";
 import * as ProjectController from '../controllers/project.controller.ts';
 
 export async function projectRoutes(app: FastifyInstance) {

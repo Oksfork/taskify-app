@@ -1,4 +1,4 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import * as StatusService from '../../services/status.service.ts';
 
 export async function getActiveStatuses(request: FastifyRequest, reply: FastifyReply){

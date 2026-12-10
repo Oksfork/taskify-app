@@ -1,6 +1,6 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import * as MembershipsService from '../../services/membership.service.ts';
-import { MembershipInput } from "../../types/membership.ts";
+import type { MembershipInput } from "../../types/membership.ts";
 
 export async function postCreateMembership(request: FastifyRequest, reply: FastifyReply){
     const { project_id, user_id } = request.body as MembershipInput;

@@ -1,6 +1,6 @@
 import { withTransaction } from '../infra/db/transaction.ts';
 import * as ProjectsRepository from '../repositories/project.repository.ts';
-import { ProjectInput } from "../types/project.ts";
+import type { ProjectInput } from "../types/project.ts";
 
 export async function insertProject(input: ProjectInput){
     const project = await withTransaction(async (pool) => {

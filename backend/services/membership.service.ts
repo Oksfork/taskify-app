@@ -1,5 +1,5 @@
 import { withTransaction } from "../infra/db/transaction.ts";
-import { MembershipInput } from "../types/membership.ts";
+import type { MembershipInput } from "../types/membership.ts";
 import * as MembershipsRepository from '../repositories/membership.repository.ts';
 
 export async function insertMembership(input: MembershipInput){

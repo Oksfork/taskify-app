@@ -1,4 +1,4 @@
-import { FastifyInstance } from "fastify";
+import type { FastifyInstance } from "fastify";
 import * as MembershipController from '../controllers/membership.controller.ts';
 
 export async function membershipRoutes(app: FastifyInstance) {

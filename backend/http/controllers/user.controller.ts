@@ -1,5 +1,5 @@
 import type { FastifyRequest, FastifyReply } from 'fastify';
-import { UserInput } from '../../types/user.ts';
+import type { UserInput } from '../../types/user.ts';
 import * as UserServices from '../../services/user.service.ts';
 
 export async function postCreateUser(req: FastifyRequest, res: FastifyReply){

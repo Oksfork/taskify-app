@@ -1,4 +1,4 @@
-import { FastifyInstance } from "fastify";
+import type { FastifyInstance } from "fastify";
 import { userRoutes } from "./user.routes.ts";
 import { projectRoutes } from "./project.route.ts";
 import { membershipRoutes } from "./membership.route.ts";

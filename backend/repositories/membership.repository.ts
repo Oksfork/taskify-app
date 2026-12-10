@@ -1,5 +1,5 @@
-import { PoolClient } from "pg";
-import { MembershipInput } from "../types/membership.ts";
+import type { PoolClient } from "pg";
+import type { MembershipInput } from "../types/membership.ts";
 
 export async function insertMembership(pool: PoolClient, membership: MembershipInput){
     const { rows } = await pool.query<{id: number}>(`INSERT INTO projects_x_users (project_id, user_id) VALUES ($1, $2) RETURNING id`, [membership.project_id, membership.user_id]);

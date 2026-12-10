@@ -1,5 +1,5 @@
-import { PoolClient } from "pg";
-import { ProjectInput } from "../types/project.ts";
+import type { PoolClient } from "pg";
+import type { ProjectInput } from "../types/project.ts";
 
 export async function insertProject(pool: PoolClient, project: ProjectInput){
     const  { rows } = await pool.query<{id: number}>(`INSERT INTO projects (name) VALUES ($1) RETURNING id`, [project.name]);

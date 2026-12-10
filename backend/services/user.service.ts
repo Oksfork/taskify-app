@@ -1,7 +1,7 @@
 import { hashPassword } from '../infra/crypt/password.ts';
 import { withTransaction } from '../infra/db/transaction.ts';
 import * as UserRepository from '../repositories/users.repository.ts';
-import { UserInput } from '../types/user.ts';
+import type { UserInput } from '../types/user.ts';
 
 export async function createUser(input: UserInput){
   const user = await withTransaction(async (pool) => {
