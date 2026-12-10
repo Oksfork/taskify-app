@@ -11,12 +11,12 @@ export async function insertProject(pool: PoolClient, project: ProjectInput){
 }
 
 export async function getAllProjects(pool: PoolClient){
-    const { rows } = await pool.query<{id: number, name: string}>(`SELECT id, name FROM projects`);
+    const { rows } = await pool.query<{id: number, name: string}>(`SELECT id, name FROM projects WHERE deleted_at IS NULL`);
     return rows;
 }
 
 export async function getProjectById(pool: PoolClient, id: number){
-    const { rows } = await pool.query<{id: number, name: string}>(`SELECT id, name FROM projects WHERE id = $1`, [id]);
+    const { rows } = await pool.query<{id: number, name: string}>(`SELECT id, name FROM projects WHERE id = $1 AND deleted_at IS NULL`, [id]);
     const projectData = rows[0];
     if(!projectData){
         throw new Error('Project not found');
