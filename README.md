@@ -1,76 +1,126 @@
-## Overview
+# Taskify
 
-Taskify lets people assign tasks to projects and to users.
-The interface is a management board in the style of Trello:
-work is grouped by project, and each task can be followed
-across the people who participate in it.
+Taskify is a self-hosted board for running work on your own server.
+People belong to projects, tasks belong to one project, and a task
+can be assigned to one or more members. The board groups that work
+by status, in the spirit of Trello.
 
-## Technology Stack
+The application is open source. You run it with Docker on any
+machine that can host containers. There is no hosted account and
+no external service required beyond the server itself.
 
-- **Frontend:** Next.js
-- **Backend:** Fastify
-- **Database:** PostgreSQL
-- **Containerization:** Docker
-- **Orchestration:** Docker Compose
-- **Reverse Proxy:** Nginx
-- **CI/CD:** GitHub Actions
+## What you can do
 
-## Taskify
+- Create people and projects.
+- Add a person to a project, remove them, and add them again.
+  The membership row stays. Leaving sets `deleted_at`. Joining
+  again clears it.
+- Create tasks on a project and rank them with `position`.
+  A higher number is more important.
+- Move a task across the built-in statuses: To Do, In Progress,
+  Done, and Cancelled.
+- Assign a project member to a task, and unassign them.
+- Keep a history of creates, updates, status changes, assignments,
+  and deactivations.
 
-The Next.js application is the board. The Fastify API owns
-projects, tasks, membership, and assignment. PostgreSQL
-stores that model.
+An email identifies one person, including after the account is
+deactivated. Recovery uses the same account. It does not create
+a second user.
+
+## Stack
+
+| Piece | Role |
+| --- | --- |
+| Next.js | The board. |
+| Fastify | The API. It owns the rules. |
+| PostgreSQL 16 | The data. |
+| Docker Compose | Runs the three services on one server. |
 
 ![Taskify database](docs/db/db_diagram.svg)
 
-The diagram file is [`docs/db/db_diagram.svg`](docs/db/db_diagram.svg).
+The diagram source is [`docs/db/db_diagram.svg`](docs/db/db_diagram.svg).
+How the services connect is described in
+[`docs/architecture.md`](docs/architecture.md). The order in which
+the API modules are built is in
+[`docs/backend-roadmap.md`](docs/backend-roadmap.md).
 
-## Project Goals
+## Run it on a server
 
-- Build reproducible application environments.
-- Use multi-stage Docker builds.
-- Isolate services using Docker networks.
-- Persist application data safely.
-- Apply container security best practices.
-- Configure health checks and reverse proxy routing.
-- Automate testing and deployment.
-- Document troubleshooting and recovery procedures.
+Install Docker and the Compose plugin. From a clone of this
+repository:
 
-## Architecture
+```bash
+cp .env.example .env
+```
 
-The application consists of a Next.js frontend, a Fastify
-API, PostgreSQL, and a reverse proxy.
+Fill `.env` with a database user, password, and database name.
+`API_PORT` and `FRONTEND_PORT` are the host ports. Inside Compose
+the API reaches PostgreSQL by the service name `db`, so
+`DATABASE_URL` uses that host:
 
-Detailed architecture documentation is maintained
-in [`docs/architecture.md`](docs/architecture.md).
+```text
+DATABASE_URL=postgresql://<user>:<password>@db:5432/<database>
+```
 
-## Repository Structure
+Start the stack:
+
+```bash
+docker compose up --build -d
+```
+
+Apply the schema and the seed catalogs from the API container
+after Postgres is accepting connections:
+
+```bash
+docker compose exec api pnpm migrate
+```
+
+The board listens on `FRONTEND_PORT`. The API listens on
+`API_PORT`. Database files stay in the `postgres-data` volume.
+Removing the containers does not remove that volume.
+
+`pnpm migrate` records each SQL file in `schema_migrations`.
+A file that already ran is not applied again. New tables and
+catalog rows go in a new numbered file under
+`backend/db/scripts`, named `NNN_name.sql`.
+
+## Develop
+
+The development stack mounts the source and reloads on change.
+It uses its own database volume, `postgres-data-dev`.
+
+```bash
+docker compose -f compose.dev.yml up --build
+```
+
+From the host, point `DATABASE_URL` at `localhost` and the
+published database port. The Compose file overrides that URL
+for the API container so it still uses the host `db`.
+
+Run migrations inside the API container:
+
+```bash
+docker compose -f compose.dev.yml exec api pnpm migrate
+```
+
+## Repository
 
 ```text
 .
-├── backend/
-├── frontend/
-├── docs/
-│   └── db/
-│       └── db_diagram.svg
-├── nginx/
-├── scripts/
-├── compose.yml
-├── .gitignore
-└── README.md
+├── backend/          Fastify API, SQL migrations, repositories
+├── frontend/         Next.js board
+├── docs/             Architecture, roadmap, database diagram
+├── compose.yml       Server deploy
+├── compose.dev.yml   Local development
+└── .env.example
 ```
 
-## Project Status
+## Status
 
-- [x] Development environment verified
-- [x] Initial repository created
-- [x] Database diagram
-- [ ] Application implementation
-- [ ] Docker image builds
-- [ ] Docker Compose orchestration
-- [ ] Reverse proxy and security
-- [ ] CI/CD pipeline
-- [ ] Monitoring and recovery
+The data model, the migration runner, and the development stack
+are in place. API modules for users, projects, memberships, and
+statuses are underway. The board UI is not the operational
+surface yet.
 
 ## License
 
