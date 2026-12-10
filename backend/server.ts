@@ -1,17 +1,16 @@
-import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify';
+import { buildApp } from "./app.ts";
+import { closePool } from "./infra/db/pool.ts";
 
-const fastify = Fastify({
-    logger: true
-})
+async function main(){
+    const app = await buildApp();
 
-fastify.get('/', (_req: FastifyRequest, rep: FastifyReply) => {
-    rep.send({ hello: 'world' })
-})
-
-fastify.listen({ port: 8001, host: '0.0.0.0' }, (err, address) => {
-    if (err) {
-        fastify.log.error(err)
-        process.exit(1)
+    try {
+        await app.listen({ port: 8001, host: '0.0.0.0' });
+    } catch (error) {
+        app.log.error(error);
+        await closePool();
+        process.exit(1);
     }
-    fastify.log.info(`Server is running on ${address}`)
-})
+}
+
+main();
