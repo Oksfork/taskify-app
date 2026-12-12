@@ -11,6 +11,17 @@ export type TaskInput = {
     due_date: Date;
 }
 
+export type TaskRecord = {
+    id: number;
+    project_id: number;
+    title: string;
+    description: string;
+    status_id: number;
+    is_priority: boolean;
+    position: number;
+    due_date: Date;
+}
+
 export type TaskData = {
     project: ProjectData;
     title: string;
