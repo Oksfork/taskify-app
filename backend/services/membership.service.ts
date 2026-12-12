@@ -3,22 +3,18 @@ import type { MembershipInput } from "../types/membership.ts";
 import * as MembershipsRepository from '../repositories/membership.repository.ts';
 
 export async function insertMembership(input: MembershipInput){
-
-    const membershipExist = await withTransaction(async (pool) => {
-        return await MembershipsRepository.getMembershipByProjectIdAndUserId(pool, input);
-    })
-
-    if(membershipExist){
-        const reincorporatedMembership = await withTransaction(async (pool) => {
-            return await MembershipsRepository.reincorporateMembership(pool, input);
-        })
-        return {
-            reincorporated_membership: reincorporatedMembership
-        }
-    }
-
     const membership = await withTransaction(async (pool) => {
-        return await MembershipsRepository.insertMembership(pool, input);
+        const membershipExist = await MembershipsRepository.findMembershipByProjectIdAndUserId(pool, input);
+        if(!membershipExist){
+            return await MembershipsRepository.insertMembership(pool, input);
+        }
+        if(membershipExist.deleted_at){
+            return await MembershipsRepository.reincorporateMembership(pool, input);
+        }
+        return {
+            project_id: membershipExist.project_id,
+            user_id: membershipExist.user_id,
+        };
     });
     return {
         inserted_membership: membership
