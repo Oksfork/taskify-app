@@ -20,7 +20,7 @@ export async function findTaskById(pool: PoolClient, id: number){
 }
 
 export async function findTasksByProjectId(pool: PoolClient, projectId: number){
-    const { rows } = await pool.query<TaskData>(`SELECT * FROM tasks WHERE project_id = $1 AND deleted_at NOT NULL`, [projectId]);
+    const { rows } = await pool.query<TaskData>(`SELECT * FROM tasks WHERE project_id = $1 AND deleted_at IS NULL`, [projectId]);
     return rows;
 }
 

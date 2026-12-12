@@ -1,5 +1,5 @@
 import { withTransaction } from "../infra/db/transaction.ts";
-import { TaskInput } from "../types/task.ts";
+import type { TaskInput } from "../types/task.ts";
 import * as TaskRepository from "../repositories/task.repository.ts";
 
 export async function createTask(task: TaskInput){

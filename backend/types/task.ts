@@ -1,5 +1,5 @@
-import { ProjectData } from "./project.ts";
-import { StatusData } from "./status.ts";
+import type { ProjectData } from "./project.ts";
+import type { StatusData } from "./status.ts";
 
 export type TaskInput = {
     project_id: number;

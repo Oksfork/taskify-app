@@ -1,4 +1,4 @@
-import { FastifyInstance } from "fastify";
+import type { FastifyInstance } from "fastify";
 import * as TaskController from "../controllers/task.controller.ts";
 
 export async function taskRoutes(app: FastifyInstance){

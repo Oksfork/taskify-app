@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import * as TaskService from "../../services/task.service.ts";
-import { TaskInput } from "../../types/task.ts";
+import type { TaskInput } from "../../types/task.ts";
 
 export async function postInsertTask(request: FastifyRequest, reply: FastifyReply){
     const taskInput = request.body as TaskInput;
