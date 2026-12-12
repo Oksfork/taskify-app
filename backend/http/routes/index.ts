@@ -4,6 +4,7 @@ import { projectRoutes } from "./project.route.ts";
 import { membershipRoutes } from "./membership.route.ts";
 import { statusRoutes } from "./status.route.ts";
 import { taskRoutes } from "./task.routes.ts";
+import { assignmentRoutes } from "./assignments.routes.ts";
 
 export async function registerRoutes(app: FastifyInstance){
     await app.register(userRoutes, { prefix: '/api' });
@@ -11,4 +12,5 @@ export async function registerRoutes(app: FastifyInstance){
     await app.register(membershipRoutes, { prefix: '/api' });
     await app.register(statusRoutes, { prefix: '/api' });
     await app.register(taskRoutes, { prefix: '/api' });
+    await app.register(assignmentRoutes, { prefix: '/api' });
 }
