@@ -1,4 +1,5 @@
 import type { PoolClient } from "pg";
+import type { UserData } from "../types/user.ts";
 
 export async function insetUser(
     pool: PoolClient,
@@ -20,7 +21,7 @@ export async function getUserById(
     pool: PoolClient,
     id: number
 ){
-    const { rows } = await pool.query<{ id: number }>(`SELECT * FROM users WHERE id = $1 AND deleted_at IS NULL`, [id]);
+    const { rows } = await pool.query<{ id: number }>(`SELECT id, email, name FROM users WHERE id = $1 AND deleted_at IS NULL`, [id]);
     const userData = rows[0];
     if(!userData) {
         throw new Error('User not found');
@@ -32,7 +33,7 @@ export async function getUserByEmail(
     pool: PoolClient,
     email: string
 ){
-    const { rows } = await pool.query<{ id: number }>(`SELECT * FROM users WHERE email = $1 AND deleted_at IS NULL`, [email]);
+    const { rows } = await pool.query<{ id: number }>(`SELECT id, email, name FROM users WHERE email = $1 AND deleted_at IS NULL`, [email]);
     const userData = rows[0];
     if(!userData) {
         throw new Error('User not found');
@@ -66,4 +67,24 @@ export async function deleteUser(
         throw new Error('Failed to delete user');
     }
     return rows[0];
+}
+
+export async function isEmailInUse(
+    pool: PoolClient,
+    email: string
+){
+    const { rows } = await pool.query<{ count: number }>(`SELECT COUNT(*) FROM users WHERE email = $1 AND deleted_at IS NULL`, [email]);
+    return rows[0].count > 0 ? true : false;
+}
+
+export async function getUserLogin(
+    pool: PoolClient,
+    email: string,
+){
+    const { rows } = await pool.query<UserData>(`SELECT * FROM users WHERE email = $1 AND deleted_at IS NULL`, [email]);
+    const userData = rows[0];
+    if(!userData) {
+        throw new Error('User not found');
+    }
+    return userData;
 }
