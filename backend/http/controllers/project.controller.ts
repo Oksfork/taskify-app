@@ -7,7 +7,7 @@ export async function postCreateProject(request: FastifyRequest, reply: FastifyR
     return reply.status(201).send(project);
 }
 
-export async function getAllProjects(request: FastifyRequest, reply: FastifyReply){
+export async function getAllProjects(_request: FastifyRequest, reply: FastifyReply){
     const { projects } = await ProjectsService.getAllProjects();
     return reply.status(200).send(projects);
 }
