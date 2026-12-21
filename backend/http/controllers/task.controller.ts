@@ -3,8 +3,9 @@ import * as TaskService from "../../services/task.service.ts";
 import type { TaskInput } from "../../types/task.ts";
 
 export async function postInsertTask(request: FastifyRequest, reply: FastifyReply){
-    const { change_by, ...taskInput } = request.body as TaskInput & { change_by: number };
-    const taskData = await TaskService.createTask(taskInput, change_by);
+    const taskInput = request.body as TaskInput;
+    const changeBy = Number(request.user.sub);
+    const taskData = await TaskService.createTask(taskInput, changeBy);
     return reply.status(201).send(taskData);
 }
 
@@ -22,14 +23,15 @@ export async function getTasksByProjectId(request: FastifyRequest, reply: Fastif
 
 export async function putUpdateTask(request: FastifyRequest, reply: FastifyReply){
     const { id } = request.params as { id: string };
-    const { change_by, ...taskInput } = request.body as TaskInput & { change_by: number };
-    const taskData = await TaskService.updateTask(parseInt(id), taskInput, change_by);
+    const taskInput = request.body as TaskInput;
+    const changeBy = Number(request.user.sub);
+    const taskData = await TaskService.updateTask(parseInt(id), taskInput, changeBy);
     return reply.status(200).send(taskData);
 }
 
 export async function deleteTask(request: FastifyRequest, reply: FastifyReply){
     const { id } = request.params as { id: string };
-    const { change_by } = request.body as { change_by: number };
-    const taskData = await TaskService.deleteTask(parseInt(id), change_by);
+    const changeBy = Number(request.user.sub);
+    const taskData = await TaskService.deleteTask(parseInt(id), changeBy);
     return reply.status(200).send(taskData);
 }
