@@ -1,6 +1,7 @@
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from "fastify";
 import fp from "fastify-plugin";
 import jwt from "@fastify/jwt";
+import { UnauthorizedError } from "../domain/errors.ts";
 
 declare module 'fastify' {
     interface FastifyInstance {
@@ -23,11 +24,11 @@ const plugin: FastifyPluginAsync = async (app) => {
         },
     })
 
-    app.decorate('authenticate', async (request: FastifyRequest, reply: FastifyReply) => {
+    app.decorate('authenticate', async (request: FastifyRequest, _reply: FastifyReply) => {
         try {
             await request.jwtVerify();
-        } catch (error) {
-            reply.status(401).send({ message: 'Unauthorized' });
+        } catch {
+            throw new UnauthorizedError('Unauthorized');
         }
     });
 };
