@@ -14,6 +14,12 @@ export type UserData = {
     deleted_at: Date | null;
 }
 
+export type UserBoard = {
+    id: number;
+    email: string;
+    name: string;
+}
+
 export type UserAuth = {
     id: number;
     email: string;

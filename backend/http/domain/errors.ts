@@ -1,11 +1,10 @@
 export class AppError extends Error {
-    constructor(
-      message: string,
-      public readonly statusCode: number,
-      public readonly code: string,
-      options?: { cause?: unknown }
-    ) {
-      super(message, options);
+    statusCode: number;
+    code: string;
+    constructor(message: string, statusCode: number, code: string) {
+      super(message);
+      this.statusCode = statusCode;
+      this.code = code;
       this.name = 'AppError';
     }
   }

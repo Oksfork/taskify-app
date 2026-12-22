@@ -30,3 +30,9 @@ export async function deleteProject(request: FastifyRequest, reply: FastifyReply
     const { project } = await ProjectsService.deleteProject(Number(id));
     return reply.status(200).send(project);
 }
+
+export async function getProjectBoard(request: FastifyRequest, reply: FastifyReply){
+    const { id } = request.params as { id: string };
+    const { board } = await ProjectsService.getProjectBoard(Number(id));
+    return reply.status(200).send(board);
+}
