@@ -1,5 +1,5 @@
 export const LOGIN_PATH = "/auth/login";
-export const HOME_PATH = "/";
+export const HOME_PATH = "/projects";
 
 export function isLoginPath(pathname: string) {
   return pathname === LOGIN_PATH;
