@@ -17,7 +17,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       </section>
 
       <section className="flex items-center justify-center bg-column px-6 py-12 sm:px-10">
-        <div className="w-full max-w-md rounded-2xl bg-card bg-linear-to-br from-card to-column p-8">{children}</div>
+        <div className="w-full max-w-md rounded-2xl p-8">{children}</div>
       </section>
     </div>
   );

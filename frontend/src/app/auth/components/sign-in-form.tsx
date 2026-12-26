@@ -66,7 +66,7 @@ export function SignInForm() {
       <button
         type="submit"
         disabled={pending}
-        className="mt-1 h-12 rounded-xl bg-accent bg-linear-to-b from-accent to-card text-sm font-semibold text-on-accent transition hover:bg-linear-to-b hover:from-accent hover:to-column disabled:cursor-not-allowed disabled:bg-column disabled:bg-none disabled:text-muted"
+        className="mt-1 h-12 rounded-xl bg-accent text-sm font-semibold text-on-accent transition hover:bg-accent disabled:cursor-not-allowed disabled:bg-column disabled:bg-none disabled:text-muted"
       >
         {pending ? "Ingresando..." : "Ingresar"}
       </button>
