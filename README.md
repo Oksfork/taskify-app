@@ -11,7 +11,13 @@ no external service required beyond the server itself.
 
 ## What you can do
 
-- Create people and projects.
+- Sign in with email and password. The session guards the board.
+- See the projects where you are a member.
+- Create a project and add participants by email.
+- Open a project. The board view for that project is still a
+  placeholder.
+- View the signed-in profile and sign out from the sidebar.
+- Create people and projects through the API.
 - Add a person to a project, remove them, and add them again.
   The membership row stays. Leaving sets `deleted_at`. Joining
   again clears it.
@@ -26,6 +32,9 @@ no external service required beyond the server itself.
 An email identifies one person, including after the account is
 deactivated. Recovery uses the same account. It does not create
 a second user.
+
+The seed account is `admin@example.com`. After login the board
+opens `/projects`.
 
 ## Stack
 
@@ -61,6 +70,10 @@ the API reaches PostgreSQL by the service name `db`, so
 ```text
 DATABASE_URL=postgresql://<user>:<password>@db:5432/<database>
 ```
+
+Also set `JWT_SECRET`, `JWT_EXPIRES_IN`, `AUTH_SECRET`, and
+`API_INTERNAL_URL`. The frontend uses `API_INTERNAL_URL` to reach
+the API on the Compose network.
 
 Start the stack:
 
@@ -117,10 +130,10 @@ docker compose -f compose.dev.yml exec api pnpm migrate
 
 ## Status
 
-The data model, the migration runner, and the development stack
-are in place. API modules for users, projects, memberships, and
-statuses are underway. The board UI is not the operational
-surface yet.
+Login, the project list, project creation, and the profile page
+are in the board. The project board itself is not built yet.
+The API already covers users, projects, memberships, statuses,
+tasks, assignments, and the board read.
 
 ## License
 
