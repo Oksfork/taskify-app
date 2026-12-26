@@ -1,0 +1,37 @@
+---
+description: Paleta de color obligatoria de Taskify
+alwaysApply: true
+---
+
+# Paleta de Taskify
+
+Usar solo estos colores en la interfaz. Las variantes salen de gradientes entre ellos.
+
+| Uso | Token | Hex |
+| --- | --- | --- |
+| Fondo | `canvas` | `#17191C` |
+| Columnas | `column` | `#212428` |
+| Cards | `card` | `#363B42` |
+| Texto | `ink` | `#FFFFFF` |
+| Texto secundario | `muted` | `#C3C9D1` |
+| Acento | `accent` | `#FBBF24` |
+| Texto sobre ámbar | `on-accent` | `#261A00` |
+
+## Reglas
+
+- Definir y consumir los tokens de `frontend/src/app/globals.css`. No agregar zinc, slate, gray, red, black, white ni otros hex.
+- Fondo de página: `bg-canvas`. Superficie de columna: `bg-column`. Card: `bg-card`.
+- Texto principal: `text-ink`. Texto secundario: `text-muted`.
+- Acción principal: fondo `accent` y texto `on-accent`.
+- Hover, focus y disabled: gradiente entre dos colores de la tabla, por ejemplo `from-accent to-column`.
+- Mantener `color-scheme: dark` y el fondo nativo en `#17191C` para que el tema del sistema no cambie inputs, scrollbars ni autofill.
+- Un error usa borde `accent`, fondo `column` y texto `ink`.
+- No usar degrades
+
+```tsx
+// Evitar
+className="bg-zinc-950 text-white dark:bg-black"
+
+// Usar
+className="bg-card bg-linear-to-br from-card to-column text-ink"
+```
