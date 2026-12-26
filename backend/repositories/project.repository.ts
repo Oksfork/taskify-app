@@ -1,8 +1,7 @@
 import type { PoolClient } from "pg";
-import type { ProjectInput } from "../types/project.ts";
+import type { ProjectInput, ProjectRecord } from "../types/project.ts";
 import type { TaskRecord, TaskWithAssignedUsersRecord } from "../types/task.ts";
 import type { UserData } from "../types/user.ts";
-import type { StatusData } from "../types/status.ts";
 
 export async function insertProject(pool: PoolClient, project: ProjectInput){
     const  { rows } = await pool.query<{id: number}>(`INSERT INTO projects (name) VALUES ($1) RETURNING id`, [project.name]);
@@ -52,6 +51,16 @@ export async function getProjectTasks(pool: PoolClient, id: number) {
 
 export async function getProjectUsers(pool: PoolClient, id: number) {
     const { rows } = await pool.query<UserData>(`SELECT id, email, name, deleted_at FROM users WHERE id IN (SELECT user_id FROM projects_x_users WHERE project_id = $1 AND deleted_at IS NULL)`, [id]);
+    return rows;
+}
+
+export async function getMyProjects(pool: PoolClient, id: number){
+    const { rows } = await pool.query<Array<ProjectRecord>>(`
+        SELECT p.id, p.name, p.created_at 
+        FROM projects p
+        JOIN projects_x_users pxu ON pxu.project_id = p.id
+        WHERE pxu.user_id = $1 AND p.deleted_at IS NULL
+    `, [id]);
     return rows;
 }
 

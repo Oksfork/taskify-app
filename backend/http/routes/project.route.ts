@@ -8,5 +8,5 @@ export async function projectRoutes(app: FastifyInstance) {
     app.put('/projects/:id', { preHandler: [app.authenticate] }, ProjectController.putUpdateProject);
     app.delete('/projects/:id', { preHandler: [app.authenticate] }, ProjectController.deleteProject);
     app.get('/projects/:id/board', { preHandler: [app.authenticate] }, ProjectController.getProjectBoard);
-    app.get('/projects/my-projects', { preHandler: [app.authenticate] }, ProjectController.getProjectsIAmMemberOf);
+    app.get('/projects/my-projects', { preHandler: [app.authenticate] }, ProjectController.getMyProjects);
 }
