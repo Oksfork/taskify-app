@@ -58,6 +58,8 @@ services:
       HOSTNAME: 0.0.0.0
       PORT: 3000
       WATCHPACK_POLLING: "true"
+      API_INTERNAL_URL: http://api:8001
+      AUTH_TRUST_HOST: "true"
     volumes:
       - ./frontend:/app
       - frontend-node-modules:/app/node_modules
