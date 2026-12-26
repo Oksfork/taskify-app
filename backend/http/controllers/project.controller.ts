@@ -36,3 +36,9 @@ export async function getProjectBoard(request: FastifyRequest, reply: FastifyRep
     const { board } = await ProjectsService.getProjectBoard(Number(id));
     return reply.status(200).send(board);
 }
+
+export async function getProjectsIAmMemberOf(request: FastifyRequest, reply: FastifyReply){
+    const userId = request.user.sub;
+    const { projects } = await ProjectsService.getProjectsIAmMemberOf(Number(userId));
+    return reply.status(200).send(projects);
+}

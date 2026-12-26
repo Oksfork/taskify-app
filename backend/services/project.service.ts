@@ -50,6 +50,15 @@ export async function deleteProject(id: number){
     }
 }
 
+export async function getProjectsIAmMemberOf(userId: number){
+    const projects = await withTransaction(async (pool) => {
+        return await ProjectsRepository.getProjectUsers(pool, userId);
+    });
+    return {
+        projects
+    }
+}
+
 export async function getProjectBoard(id: number){
     const board = await withTransaction(async (pool) => {
 
